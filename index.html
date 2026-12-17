@@ -482,8 +482,26 @@ function attack(){
  if(target.hp<=0){
   enemies=enemies.filter(e=>e!==target);
   kills++;
+
   resources.food++;
-  notice('ZOMBIE ELIMINATED');
+
+  const loot=Math.random();
+
+  if(loot<.25){
+   resources.metal++;
+   notice('ZOMBIE ELIMINATED · +1 METAL');
+  }else if(loot<.50){
+   resources.stone++;
+   notice('ZOMBIE ELIMINATED · +1 STONE');
+  }else if(loot<.75){
+   resources.wood++;
+   notice('ZOMBIE ELIMINATED · +1 WOOD');
+  }else{
+   notice('ZOMBIE ELIMINATED · +1 FOOD');
+  }
+
+  updateUI();
+  save();
  }else{
   notice('HIT!');
  }
