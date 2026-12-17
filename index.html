@@ -3,548 +3,574 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101710">
 <title>DOOMSDAY - Survival</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101713;color:#fff;font-family:Arial,sans-serif;touch-action:none}
-button{border:1px solid #718276;background:#26382d;color:#fff;padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer}
-button:active{background:#526d57;transform:scale(.97)}
-#startScreen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#101713d9,#101713f2),radial-gradient(circle,#425d43,#101713 70%)}
-.panel{width:min(440px,100%);padding:30px 22px;border:1px solid #718276;border-radius:16px;background:#17231e}
-h1{font-size:48px;letter-spacing:5px;color:#d9e6d0;margin:0 0 8px}
-.subtitle{color:#b3c4b2;margin-bottom:24px}
-#startButton{font-size:20px;padding:16px 30px;background:#496e43;border:2px solid #9ab78b;width:100%;margin:12px 0}
-.small{font-size:12px;color:#a9b6aa;line-height:1.5}
-#game{display:none;position:fixed;inset:0}
-canvas{display:block;width:100%;height:100%;background:#26382b}
-#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
-.hudbox{background:#101913dc;border:1px solid #657968;border-radius:7px;padding:7px 9px;font-size:12px}
-#message{position:absolute;top:58px;left:50%;transform:translateX(-50%);background:#101913e8;padding:8px 13px;border-radius:8px;font-size:13px;max-width:90%;text-align:center;display:none}
-#controls{position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
-.controlGroup{display:flex;gap:7px;flex-wrap:wrap;max-width:65%;pointer-events:auto}
-.controlGroup button{min-width:54px;min-height:48px;background:#17251ddd;font-size:12px}
-#movePad{width:126px;height:126px;border-radius:50%;border:2px solid #9aab9a;background:#17251d99;position:relative;pointer-events:auto;flex-shrink:0;touch-action:none}
-#nub{position:absolute;width:48px;height:48px;left:37px;top:37px;border-radius:50%;background:#a9c39b;border:2px solid #e3f0d8;pointer-events:none}
-#topActions{position:absolute;right:8px;top:58px;display:flex;gap:5px;pointer-events:auto}
-#topActions button{font-size:11px;padding:7px}
-#craftPanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,92%);background:#142019f5;border:1px solid #879b85;border-radius:12px;padding:15px;display:none;z-index:5}
-#craftPanel h3{margin:0 0 10px}
-.craftRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;font-size:13px}
-#minimap{position:absolute;right:9px;bottom:165px;width:112px;height:112px;border:2px solid #9cac99;background:#111}
-#gameOver{display:none;position:absolute;inset:0;background:#090e0ddd;z-index:10;align-items:center;justify-content:center;text-align:center;padding:20px}
-#gameOver .panel{max-width:350px}
-@media(pointer:fine){#movePad{display:none}#controls{justify-content:flex-end}}
-@media(max-width:600px){.hudbox{font-size:10px;padding:6px}#minimap{width:88px;height:88px;bottom:155px}.controlGroup button{min-width:48px;min-height:44px;padding:7px;font-size:11px}}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101710;color:#fff;font-family:Arial,sans-serif;touch-action:none}
+button{border:1px solid #71816c;background:#273526;color:white;padding:12px 16px;border-radius:9px;font-weight:bold;font-size:14px;touch-action:manipulation}
+button:active{background:#66804c;transform:scale(.96)}
+#game{position:fixed;inset:0;display:none}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#startScreen,#gameOver{position:fixed;inset:0;z-index:20;background:linear-gradient(#111b15dd,#080d09f5),repeating-linear-gradient(45deg,#283629 0 2px,transparent 2px 8px);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.panel{width:min(440px,95vw);background:#172219;border:2px solid #667b58;border-radius:16px;padding:28px;box-shadow:0 12px 50px #000a}
+h1{font-size:clamp(42px,10vw,68px);margin:0 0 8px;letter-spacing:4px;color:#a8c77c}
+.subtitle{color:#c0c9b7;line-height:1.5;margin:12px 0 24px}
+#startButton{font-size:19px;padding:17px 30px;background:#587b3e;border:0;width:100%}
+.small{font-size:12px;color:#9eaa99;line-height:1.5;margin-top:18px}
+#hud{position:absolute;top:10px;left:10px;z-index:4;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.stat{background:#101810df;border:1px solid #586650;border-radius:7px;padding:7px 10px;font-size:13px;min-width:145px}
+.bar{height:7px;background:#303b30;border-radius:5px;margin-top:4px;overflow:hidden}
+.fill{height:100%;width:100%;background:#72c45b}
+#healthFill{background:#d95148}#hungerFill{background:#e2b84b}
+#topRight{position:absolute;right:10px;top:10px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none}
+#clock,#inventory{background:#101810df;border:1px solid #586650;border-radius:7px;padding:8px 10px;font-size:12px}
+#inventory{line-height:1.7;text-align:right}
+#message{position:absolute;z-index:5;top:115px;left:50%;transform:translateX(-50%);background:#111d;padding:9px 15px;border-radius:8px;text-align:center;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:85vw}
+#controls{position:absolute;inset:0;z-index:6;pointer-events:none}
+#movePad{position:absolute;left:20px;bottom:22px;width:126px;height:126px;border-radius:50%;background:#aab99b30;border:2px solid #c8d4b66b;pointer-events:auto;touch-action:none}
+#nub{position:absolute;width:48px;height:48px;left:37px;top:37px;border-radius:50%;background:#d8e5c78c;border:2px solid #e7f2d2}
+#actionButtons{position:absolute;right:12px;bottom:18px;display:grid;grid-template-columns:repeat(2,72px);gap:8px;pointer-events:auto}
+#actionButtons button{height:54px;padding:5px;font-size:12px;background:#18251ddd}
+#actionButtons .attack{background:#71352ddd;border-color:#b56c58}
+#actionButtons .eat{background:#52652ddd}
+#toolbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;gap:5px;pointer-events:auto}
+#toolbar button{padding:7px 9px;font-size:11px;background:#172219e8}
+#craftPanel{display:none;position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,90vw);background:#172219;border:2px solid #84966e;border-radius:12px;padding:16px}
+#craftPanel h3{margin:0 0 12px}
+.craftRow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+#craftPanel button{padding:8px 12px}
+#closeCraft{width:100%;margin-top:12px}
+#minimap{position:absolute;right:10px;top:150px;width:108px;height:108px;border:2px solid #829174;border-radius:5px;background:#101810dd;z-index:4}
+#gameOver{display:none}
+@media(pointer:fine){
+ #movePad{opacity:.55}
+ #actionButtons{opacity:.9}
+}
+@media(max-width:600px){
+ #hud{top:7px;left:7px}
+ .stat{min-width:120px;font-size:11px;padding:5px 7px}
+ #topRight{top:7px;right:7px}
+ #clock,#inventory{font-size:10px;padding:6px}
+ #minimap{top:135px;width:88px;height:88px}
+ #message{top:105px}
+}
 </style>
 </head>
 <body>
 
 <div id="startScreen">
-  <div class="panel">
-    <h1>DOOMSDAY</h1>
-    <div class="subtitle">SURVIVE THE END OF THE WORLD</div>
-    <p>Explore the ruined world. Collect resources. Build a shelter. Survive the zombies.</p>
-    <button id="startButton" type="button">START SURVIVING</button>
-    <p class="small">WASD / Arrow keys to move · Space to attack<br>Touch controls are available on mobile.</p>
-    <p class="small">Your progress is saved on this device.</p>
-  </div>
+ <div class="panel">
+  <h1>DOOMSDAY</h1>
+  <div style="color:#d0d8c9;font-weight:bold;letter-spacing:3px">SURVIVE THE AFTERMATH</div>
+  <p class="subtitle">The world has fallen. Explore the ruins, collect supplies, build shelter and survive the infected.</p>
+  <button id="startButton">START SURVIVING</button>
+  <div class="small">Move: WASD / Arrow keys / Touch joystick<br>Attack: Space · Mine: F · Eat: E · Build: B</div>
+ </div>
 </div>
 
 <div id="game">
-  <canvas id="world"></canvas>
-  <div id="hud">
-    <div class="hudbox" id="health">❤️ 100</div>
-    <div class="hudbox" id="hunger">🍖 100</div>
-    <div class="hudbox" id="resources">🪵 0 | 🪨 0 | 🔩 0 | 🍎 0</div>
-    <div class="hudbox" id="day">DAY 1 · DAYTIME</div>
-    <div class="hudbox" id="kills">☠ 0</div>
+ <canvas id="world"></canvas>
+ <div id="hud">
+  <div class="stat">❤️ HEALTH <span id="healthText">100</span><div class="bar"><div id="healthFill" class="fill"></div></div></div>
+  <div class="stat">🍖 HUNGER <span id="hungerText">100</span><div class="bar"><div id="hungerFill" class="fill"></div></div></div>
+ </div>
+ <div id="topRight">
+  <div id="clock">DAY 1 · 08:00</div>
+  <div id="inventory">🪵 Wood: 0<br>🪨 Stone: 0<br>🔩 Metal: 0<br>🍎 Food: 3</div>
+ </div>
+ <canvas id="minimap" width="108" height="108"></canvas>
+ <div id="message"></div>
+ <div id="controls">
+  <div id="movePad"><div id="nub"></div></div>
+  <div id="actionButtons">
+   <button class="attack" id="attackButton">⚔ ATTACK</button>
+   <button id="mineButton">⛏ MINE</button>
+   <button id="buildButton">🧱 BUILD</button>
+   <button class="eat" id="eatButton">🍎 EAT</button>
+   <button id="craftButton">⚒ CRAFT</button>
+   <button id="saveButton">💾 SAVE</button>
   </div>
-  <div id="message"></div>
-  <div id="topActions">
-    <button id="craftToggle">CRAFT</button>
-    <button id="saveButton">SAVE</button>
-  </div>
-  <canvas id="minimap" width="112" height="112"></canvas>
-  <div id="controls">
-    <div id="movePad"><div id="nub"></div></div>
-    <div class="controlGroup">
-      <button id="attackButton">ATTACK</button>
-      <button id="mineButton">MINE</button>
-      <button id="buildButton">BUILD</button>
-      <button id="eatButton">EAT</button>
-    </div>
-  </div>
-  <div id="craftPanel">
-    <h3>CRAFT & BUILD</h3>
-    <div class="craftRow"><span>Wooden wall (3 wood)</span><button data-craft="wall">BUILD</button></div>
-    <div class="craftRow"><span>Door (3 wood)</span><button data-craft="door">BUILD</button></div>
-    <div class="craftRow"><span>Storage chest (5 wood, 2 metal)</span><button data-craft="chest">BUILD</button></div>
-    <div class="craftRow"><span>Campfire (3 wood, 2 stone)</span><button data-craft="fire">BUILD</button></div>
-    <div class="craftRow"><span>Stone sword (4 wood, 2 stone)</span><button data-craft="sword">CRAFT</button></div>
-    <div class="craftRow"><span>Cooked food (2 wood)</span><button data-craft="food">CRAFT</button></div>
-    <button id="closeCraft" style="width:100%;margin-top:10px">CLOSE</button>
-  </div>
-  <div id="gameOver">
-    <div class="panel">
-      <h2>YOU DID NOT SURVIVE</h2>
-      <p id="deathStats"></p>
-      <button id="restartButton">START A NEW WORLD</button>
-    </div>
-  </div>
+ </div>
+ <div id="toolbar">
+  <button id="selectWall">WALL</button>
+  <button id="selectCamp">CAMPFIRE</button>
+ </div>
+ <div id="craftPanel">
+  <h3>CRAFTING</h3>
+  <div class="craftRow"><span>🪓 Stone tool (5 wood, 3 stone)</span><button id="craftTool">CRAFT</button></div>
+  <div class="craftRow"><span>🩹 First aid (3 food, 2 metal)</span><button id="craftAid">CRAFT</button></div>
+  <div class="craftRow"><span>🏕 Campfire (5 wood, 2 stone)</span><button id="craftFire">CRAFT</button></div>
+  <button id="closeCraft">CLOSE</button>
+ </div>
+</div>
+
+<div id="gameOver">
+ <div class="panel">
+  <h1 style="color:#c65d50">YOU DIED</h1>
+  <p class="subtitle">The wasteland has claimed another survivor.</p>
+  <button id="restartButton">TRY AGAIN</button>
+ </div>
 </div>
 
 <script>
-(() => {
+(function(){
 "use strict";
 
-const $ = id => document.getElementById(id);
-const canvas = $("world");
-const ctx = canvas.getContext("2d");
-const mini = $("minimap");
-const mctx = mini.getContext("2d");
+const $=id=>document.getElementById(id);
+const canvas=$("world");
+const ctx=canvas.getContext("2d");
+const mini=$("minimap");
+const mctx=mini.getContext("2d");
 
-const SIZE = 90;
-const TILE = 32;
-const START = 45;
-let map = [];
-let explored = [];
-let enemies = [];
-let particles = [];
-let running = false;
-let lastTime = 0;
-let saveTimer = 0;
-let spawnTimer = 0;
-let messageTimer = 0;
-let attackCooldown = 0;
-let damageCooldown = 0;
-let gameTime = 0;
-let dayCount = 1;
-let kills = 0;
-let sword = false;
-let selectedBuild = "wall";
-let keys = {};
-let touchMove = {x:0,y:0};
-let joystickActive = false;
-let camera = {x:0,y:0};
+const WORLD=100;
+const TILE=32;
+const map=[];
+const objects=[];
+const zombies=[];
+const keys={};
+let running=false;
+let lastTime=0;
+let elapsed=0;
+let dayTime=8*60;
+let messageTimer=0;
+let cameraX=0,cameraY=0;
+let joystick={x:0,y:0};
+let joystickOn=false;
+let selectedBuild="wall";
+let attackCooldown=0;
+let spawnTimer=0;
+let saveTimer=0;
+let toolLevel=1;
 
-const player = {
-  x:START, y:START, health:100, hunger:100,
-  wood:0, stone:0, metal:0, food:3,
-  speed:4.2
-};
-
-const terrain = {
-  grass:"#426b3e", dirt:"#766044", road:"#655e50",
-  water:"#315b78", tree:"#24472b", rock:"#777d79",
-  metal:"#737e87", food:"#8b7842", wall:"#81796a",
-  door:"#9a7043", chest:"#9b713b", fire:"#9b4c27",
-  ruin:"#5b5b51", window:"#69777a"
+const player={
+ x:50,y:50,hp:100,hunger:100,
+ wood:0,stone:0,metal:0,food:3,
+ speed:4.2,aid:0
 };
 
 function resize(){
-  canvas.width = Math.max(320, window.innerWidth * devicePixelRatio);
-  canvas.height = Math.max(240, window.innerHeight * devicePixelRatio);
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.floor(innerWidth*dpr);
+ canvas.height=Math.floor(innerHeight*dpr);
+ canvas.style.width=innerWidth+"px";
+ canvas.style.height=innerHeight+"px";
+ ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-window.addEventListener("resize", resize);
+window.addEventListener("resize",resize);
 resize();
 
-function rand(n){ return Math.floor(Math.random()*n); }
-function inside(x,y){ return x>=0 && y>=0 && x<SIZE && y<SIZE; }
-function tile(x,y){ return inside(x,y) ? map[Math.floor(y)]?.[Math.floor(x)] : "water"; }
+function randomAt(x,y){
+ let n=Math.sin(x*127.1+y*311.7)*43758.5453;
+ return n-Math.floor(n);
+}
 
 function makeWorld(){
-  map = [];
-  explored = [];
-  for(let y=0;y<SIZE;y++){
-    let row=[], seen=[];
-    for(let x=0;x<SIZE;x++){
-      let r=Math.random();
-      row.push(r<.045?"water":r<.13?"tree":r<.17?"rock":"grass");
-      seen.push(false);
-    }
-    map.push(row); explored.push(seen);
+ map.length=0;
+ objects.length=0;
+ zombies.length=0;
+ for(let y=0;y<WORLD;y++){
+  map[y]=[];
+  for(let x=0;x<WORLD;x++){
+   const r=randomAt(x,y);
+   let type="grass";
+   if(r<0.08)type="forest";
+   else if(r<0.12)type="road";
+   else if(r<0.15)type="rubble";
+   else if(r<0.18)type="water";
+   else if(r<0.21)type="stone";
+   map[y][x]=type;
+   if(type==="forest"&&randomAt(x+3,y+7)>.6)objects.push({x,y,type:"tree",hp:3});
+   if(type==="stone"&&randomAt(x+5,y+9)>.55)objects.push({x,y,type:"rock",hp:3});
+   if(randomAt(x+19,y+13)>.992&&Math.hypot(x-50,y-50)>8){
+    objects.push({x,y,type:"building",hp:8});
+   }
+   if(randomAt(x+31,y+17)>.996&&Math.hypot(x-50,y-50)>10){
+    objects.push({x,y,type:"metal",hp:1});
+   }
   }
-
-  // Roads through the ruined landscape
-  for(let x=5;x<SIZE-5;x++){
-    map[START][x]="road";
-    if(x%12===0) for(let y=START-1;y<=START+1;y++) map[y][x]="road";
-  }
-  for(let y=5;y<SIZE-5;y++) map[y][START]="road";
-
-  // Ruined buildings
-  for(let b=0;b<20;b++){
-    let bx=5+rand(SIZE-12), by=5+rand(SIZE-12);
-    if(Math.hypot(bx-START,by-START)<12) continue;
-    let w=4+rand(4), h=4+rand(4);
-    for(let y=by;y<by+h;y++){
-      for(let x=bx;x<bx+w;x++){
-        if(!inside(x,y)) continue;
-        let edge=x===bx||x===bx+w-1||y===by||y===by+h-1;
-        map[y][x]=edge?"ruin":(Math.random()<.15?"rock":"dirt");
-      }
-    }
-    map[by+h-1][bx+Math.floor(w/2)]="road";
-  }
-
-  // Resource patches
-  for(let i=0;i<210;i++){
-    let x=rand(SIZE),y=rand(SIZE);
-    if(Math.hypot(x-START,y-START)<5) continue;
-    if(map[y][x]==="grass") map[y][x]=Math.random()<.55?"metal":"food";
-  }
-
-  // Clear starting area
-  for(let y=START-5;y<=START+5;y++){
-    for(let x=START-5;x<=START+5;x++){
-      if(inside(x,y)) map[y][x]="grass";
-    }
-  }
-  reveal();
+ }
+ map[50][50]="grass";
+ for(let y=48;y<=52;y++)for(let x=48;x<=52;x++)map[y][x]="grass";
 }
 
-function resetGame(){
-  player.x=START; player.y=START;
-  player.health=100; player.hunger=100;
-  player.wood=0; player.stone=0; player.metal=0; player.food=3;
-  enemies=[]; particles=[]; kills=0; sword=false;
-  gameTime=0; dayCount=1; spawnTimer=0;
-  makeWorld();
-  updateHUD();
-}
-
-function reveal(){
-  for(let y=Math.floor(player.y)-8;y<=Math.floor(player.y)+8;y++){
-    for(let x=Math.floor(player.x)-8;x<=Math.floor(player.x)+8;x++){
-      if(inside(x,y)) explored[y][x]=true;
-    }
-  }
-}
-
-function message(text){
-  const el=$("message");
-  el.textContent=text;
-  el.style.display="block";
-  messageTimer=2.4;
+function say(text){
+ const el=$("message");
+ el.textContent=text;
+ el.style.opacity="1";
+ messageTimer=2.2;
 }
 
 function startGame(){
-  // This handler is attached directly to the visible start button.
-  if(running) return;
-  if(!map.length) resetGame();
-  $("startScreen").style.display="none";
-  $("game").style.display="block";
-  running=true;
-  lastTime=performance.now();
-  message("Survive. Collect resources and watch for zombies.");
-  requestAnimationFrame(loop);
-}
-
-$("startButton").addEventListener("click", startGame);
-
-function blocked(x,y){
-  const t=tile(x,y);
-  return ["water","wall","rock","ruin","window","chest","fire"].includes(t);
-}
-
-function movePlayer(dx,dy,dt){
-  let len=Math.hypot(dx,dy);
-  if(len>1){dx/=len;dy/=len;}
-  let speed=player.speed*dt;
-  let nx=player.x+dx*speed;
-  let ny=player.y+dy*speed;
-  if(!blocked(Math.floor(nx+.25*Math.sign(dx)),Math.floor(player.y))) player.x=nx;
-  if(!blocked(Math.floor(player.x),Math.floor(ny+.25*Math.sign(dy)))) player.y=ny;
-  player.x=Math.max(1,Math.min(SIZE-2,player.x));
-  player.y=Math.max(1,Math.min(SIZE-2,player.y));
-  reveal();
-}
-
-function nearestTile(){
-  let dx=0,dy=0;
-  if(keys.ArrowLeft||keys.a) dx=-1;
-  if(keys.ArrowRight||keys.d) dx=1;
-  if(keys.ArrowUp||keys.w) dy=-1;
-  if(keys.ArrowDown||keys.s) dy=1;
-  if(!dx&&!dy){
-    dx=touchMove.x;dy=touchMove.y;
-    if(!dx&&!dy) dy=1;
-  }
-  let len=Math.hypot(dx,dy)||1;
-  return {x:Math.floor(player.x+dx/len*1.5),y:Math.floor(player.y+dy/len*1.5)};
-}
-
-function mine(){
-  const p=nearestTile();
-  if(!inside(p.x,p.y)) return;
-  const t=tile(p.x,p.y);
-  if(t==="tree"){player.wood+=3;map[p.y][p.x]="grass";message("+3 wood");}
-  else if(t==="rock"){player.stone+=2;map[p.y][p.x]="grass";message("+2 stone");}
-  else if(t==="metal"){player.metal+=2;map[p.y][p.x]="grass";message("+2 metal");}
-  else if(t==="food"){player.food+=2;map[p.y][p.x]="grass";message("+2 food");}
-  else {message("Nothing useful to collect here.");}
-  updateHUD();
-}
-
-function build(type){
-  const p=nearestTile();
-  if(!inside(p.x,p.y)||Math.hypot(p.x-player.x,p.y-player.y)>3.2){message("Move closer to build.");return;}
-  if(!["grass","dirt","road"].includes(tile(p.x,p.y))){message("This spot is blocked.");return;}
-  const costs={
-    wall:{wood:3,stone:0,metal:0},
-    door:{wood:3,stone:0,metal:0},
-    chest:{wood:5,stone:0,metal:2},
-    fire:{wood:3,stone:2,metal:0}
-  };
-  let c=costs[type];
-  if(player.wood<c.wood||player.stone<c.stone||player.metal<c.metal){message("Not enough resources.");return;}
-  player.wood-=c.wood;player.stone-=c.stone;player.metal-=c.metal;
-  map[p.y][p.x]=({wall:"wall",door:"door",chest:"chest",fire:"fire"})[type];
-  message(type.toUpperCase()+" built.");
-  updateHUD();
-}
-
-function craft(type){
-  if(type==="wall"||type==="door"||type==="chest"||type==="fire"){build(type);return;}
-  if(type==="sword"){
-    if(player.wood>=4&&player.stone>=2){
-      player.wood-=4;player.stone-=2;sword=true;message("Stone sword crafted!");
-    }else message("Need 4 wood and 2 stone.");
-  }
-  if(type==="food"){
-    if(player.wood>=2){player.wood-=2;player.food+=2;message("Made 2 food.");}
-    else message("Need 2 wood.");
-  }
-  updateHUD();
-}
-
-function eat(){
-  if(player.food<=0){message("No food left.");return;}
-  if(player.hunger>=100&&player.health>=100){message("You are not hungry.");return;}
-  player.food--;
-  player.hunger=Math.min(100,player.hunger+35);
-  player.health=Math.min(100,player.health+5);
-  message("You ate some food.");
-  updateHUD();
-}
-
-function attack(){
-  if(attackCooldown>0)return;
-  attackCooldown=.3;
-  let range=2.4;
-  let target=null,best=range;
-  for(const e of enemies){
-    let d=Math.hypot(e.x-player.x,e.y-player.y);
-    if(d<best){best=d;target=e;}
-  }
-  if(target){
-    target.hp-=sword?65:25;
-    target.flash=.15;
-    if(target.hp<=0){
-      enemies=enemies.filter(e=>e!==target);
-      kills++;
-      player.food++;
-      if(Math.random()<.6)player.wood++;
-      if(Math.random()<.3)player.metal++;
-      message("Zombie defeated! Loot collected.");
-    }else message("Hit zombie!");
-  }else message("No zombie in range.");
-  updateHUD();
-}
-
-function spawnZombie(){
-  let angle=Math.random()*Math.PI*2;
-  let distance=14+Math.random()*10;
-  let x=Math.round(player.x+Math.cos(angle)*distance);
-  let y=Math.round(player.y+Math.sin(angle)*distance);
-  if(!inside(x,y)||blocked(x,y))return;
-  if(Math.hypot(x-START,y-START)<10)return;
-  enemies.push({x,y,hp:50,speed:.7+Math.random()*.25,attack:0,flash:0});
-}
-
-function updateEnemies(dt){
-  const night=(gameTime%180)>110;
-  spawnTimer-=dt;
-  if(spawnTimer<=0){
-    if(enemies.length<(night?22:8))spawnZombie();
-    spawnTimer=night?2.8:8.5;
-  }
-
-  for(const e of enemies){
-    e.flash=Math.max(0,e.flash-dt);
-    e.attack=Math.max(0,e.attack-dt);
-    let dx=player.x-e.x,dy=player.y-e.y;
-    let dist=Math.hypot(dx,dy)||1;
-    if(dist<(night?25:13)){
-      if(dist>1.1){
-        let speed=e.speed*(night?1.25:1)*dt;
-        let sx=dx/dist*speed,sy=dy/dist*speed;
-        let nx=e.x+sx,ny=e.y+sy;
-        if(!blocked(Math.floor(nx),Math.floor(e.y)))e.x=nx;
-        if(!blocked(Math.floor(e.x),Math.floor(ny)))e.y=ny;
-      }else if(e.attack<=0&&damageCooldown<=0){
-        player.health-=night?9:5;
-        damageCooldown=.65;
-        e.attack=1;
-        message("A zombie hit you!");
-      }
-    }
-  }
-}
-
-function updateHUD(){
-  $("health").textContent="❤️ "+Math.max(0,Math.ceil(player.health));
-  $("hunger").textContent="🍖 "+Math.ceil(player.hunger);
-  $("resources").textContent="🪵 "+player.wood+" | 🪨 "+player.stone+" | 🔩 "+player.metal+" | 🍎 "+player.food;
-  $("day").textContent="DAY "+dayCount+" · "+((gameTime%180)>110?"NIGHT":"DAYTIME");
-  $("kills").textContent="☠ "+kills+(sword?" · ⚔":"");
-}
-
-function drawTile(x,y,sx,sy){
-  const t=tile(x,y);
-  ctx.fillStyle=terrain[t]||terrain.grass;
-  ctx.fillRect(sx,sy,TILE,TILE);
-  if(t==="tree"){
-    ctx.fillStyle="#183a22";ctx.beginPath();ctx.arc(sx+16,sy+14,11,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#765236";ctx.fillRect(sx+13,sy+18,6,12);
-  }else if(t==="rock"){
-    ctx.fillStyle="#a1a7a1";ctx.beginPath();ctx.arc(sx+16,sy+17,10,0,Math.PI*2);ctx.fill();
-  }else if(t==="metal"){
-    ctx.fillStyle="#c0c9cf";ctx.fillRect(sx+8,sy+9,16,14);
-    ctx.fillStyle="#59646b";ctx.fillRect(sx+11,sy+12,9,7);
-  }else if(t==="food"){
-    ctx.fillStyle="#c5a84b";ctx.beginPath();ctx.arc(sx+16,sy+16,7,0,Math.PI*2);ctx.fill();
-  }else if(t==="wall"||t==="ruin"){
-    ctx.fillStyle="#aaa294";ctx.fillRect(sx+2,sy+2,28,28);
-    ctx.strokeStyle="#4b4b43";ctx.strokeRect(sx+2,sy+2,28,28);
-  }else if(t==="door"){
-    ctx.fillStyle="#4c321d";ctx.fillRect(sx+7,sy+3,18,27);
-  }else if(t==="chest"){
-    ctx.fillStyle="#5b371b";ctx.fillRect(sx+5,sy+9,22,17);
-    ctx.fillStyle="#d0a64c";ctx.fillRect(sx+14,sy+13,4,5);
-  }else if(t==="fire"){
-    ctx.fillStyle="#ff9d27";ctx.beginPath();ctx.arc(sx+16,sy+16,8,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#fff0a0";ctx.beginPath();ctx.arc(sx+16,sy+16,3,0,Math.PI*2);ctx.fill();
-  }
-  ctx.strokeStyle="#17251a22";ctx.strokeRect(sx,sy,TILE,TILE);
-}
-
-function draw(){
-  const w=window.innerWidth,h=window.innerHeight;
-  const scale=1;
-  camera.x=player.x*TILE-w/2;
-  camera.y=player.y*TILE-h/2;
-  let startX=Math.floor(camera.x/TILE)-1;
-  let startY=Math.floor(camera.y/TILE)-1;
-  let endX=startX+Math.ceil(w/TILE)+3;
-  let endY=startY+Math.ceil(h/TILE)+3;
-
-  ctx.clearRect(0,0,w,h);
-  for(let y=startY;y<endY;y++){
-    for(let x=startX;x<endX;x++){
-      if(!inside(x,y))continue;
-      let sx=x*TILE-camera.x,sy=y*TILE-camera.y;
-      if(explored[y][x])drawTile(x,y,sx,sy);
-      else{ctx.fillStyle="#080d0a";ctx.fillRect(sx,sy,TILE,TILE);}
-    }
-  }
-
-  for(const e of enemies){
-    let sx=e.x*TILE-camera.x,sy=e.y*TILE-camera.y;
-    ctx.fillStyle=e.flash>0?"#fff":"#a4b49a";
-    ctx.beginPath();ctx.arc(sx+16,sy+16,11,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#291d1b";ctx.fillRect(sx+8,sy+12,5,4);ctx.fillRect(sx+18,sy+12,5,4);
-  }
-
-  let px=player.x*TILE-camera.x,py=player.y*TILE-camera.y;
-  ctx.fillStyle="#e0c38b";ctx.beginPath();ctx.arc(px+16,py+16,10,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#263e6b";ctx.fillRect(px+9,py+20,14,10);
-
-  const night=(gameTime%180)>110;
-  if(night){
-    ctx.fillStyle="rgba(5,10,27,.48)";
-    ctx.fillRect(0,0,w,h);
-    ctx.globalCompositeOperation="destination-out";
-    let glow=ctx.createRadialGradient(px+16,py+16,25,px+16,py+16,150);
-    glow.addColorStop(0,"rgba(0,0,0,1)");
-    glow.addColorStop(1,"rgba(0,0,0,0)");
-    ctx.fillStyle=glow;ctx.fillRect(px-140,py-140,310,310);
-    ctx.globalCompositeOperation="source-over";
-  }
-  drawMinimap();
-}
-
-function drawMinimap(){
-  const s=mini.width/SIZE;
-  mctx.fillStyle="#080d0a";mctx.fillRect(0,0,mini.width,mini.height);
-  for(let y=0;y<SIZE;y+=1){
-    for(let x=0;x<SIZE;x+=1){
-      if(!explored[y][x])continue;
-      mctx.fillStyle=terrain[map[y][x]]||"#426b3e";
-      mctx.fillRect(x*s,y*s,s+0.3,s+0.3);
-    }
-  }
-  for(const e of enemies){
-    mctx.fillStyle="#ef4747";mctx.fillRect(e.x*s,e.y*s,2,2);
-  }
-  mctx.fillStyle="#fff";mctx.fillRect(player.x*s-1,player.y*s-1,4,4);
+ $("startScreen").style.display="none";
+ $("gameOver").style.display="none";
+ $("game").style.display="block";
+ if(!map.length)makeWorld();
+ running=true;
+ lastTime=0;
+ say("Survive. Gather supplies. Watch for infected.");
+ requestAnimationFrame(loop);
 }
 
 function gameOver(){
-  running=false;
-  $("gameOver").style.display="flex";
-  $("deathStats").textContent="You survived until day "+dayCount+" and defeated "+kills+" zombies.";
-  saveGame();
+ running=false;
+ $("gameOver").style.display="flex";
+}
+
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+
+function objectAt(x,y){
+ return objects.find(o=>o.x===Math.floor(x)&&o.y===Math.floor(y));
+}
+
+function blocked(x,y){
+ const tx=Math.floor(x),ty=Math.floor(y);
+ if(tx<0||ty<0||tx>=WORLD||ty>=WORLD)return true;
+ const terrain=map[ty][tx];
+ if(terrain==="water")return true;
+ const obj=objectAt(tx,ty);
+ return !!obj;
+}
+
+function movePlayer(dx,dy,dt){
+ const length=Math.hypot(dx,dy);
+ if(length>1){dx/=length;dy/=length;}
+ const amount=player.speed*dt;
+ const nx=player.x+dx*amount;
+ const ny=player.y+dy*amount;
+ if(!blocked(nx,player.y))player.x=nx;
+ if(!blocked(player.x,ny))player.y=ny;
+}
+
+function nearestObject(){
+ let best=null,bestD=2.2;
+ for(const o of objects){
+  const d=distance(player,o);
+  if(d<bestD){best=o;bestD=d;}
+ }
+ return best;
+}
+
+function mine(){
+ const o=nearestObject();
+ if(!o){say("Nothing nearby to mine.");return;}
+ o.hp--;
+ if(o.hp>0){say("Keep mining...");return;}
+ if(o.type==="tree"){player.wood+=4;say("+4 wood");}
+ else if(o.type==="rock"){player.stone+=3;say("+3 stone");}
+ else if(o.type==="metal"){player.metal+=2;say("+2 metal");}
+ else if(o.type==="building"){
+  player.wood+=2;player.metal+=2;player.stone+=2;say("Building salvaged!");
+ }
+ objects.splice(objects.indexOf(o),1);
+ updateHUD();
+}
+
+function attack(){
+ if(attackCooldown>0)return;
+ attackCooldown=.4;
+ let target=null,best=1.8;
+ for(const z of zombies){
+  const d=distance(player,z);
+  if(d<best){best=d;target=z;}
+ }
+ if(!target){say("No infected in reach.");return;}
+ target.hp-=toolLevel===1?2:4;
+ if(target.hp<=0){
+  zombies.splice(zombies.indexOf(target),1);
+  if(Math.random()<.6)player.food++;
+  if(Math.random()<.35)player.metal++;
+  say("Infected eliminated. Loot collected.");
+ }else say("Hit!");
+ updateHUD();
+}
+
+function eat(){
+ if(player.food<=0){say("No food left!");return;}
+ if(player.hunger>=100){say("You're not hungry.");return;}
+ player.food--;
+ player.hunger=Math.min(100,player.hunger+30);
+ updateHUD();
+ say("You ate some food.");
+}
+
+function build(){
+ const x=Math.floor(player.x+Math.sign(joystick.x||((keys.d||keys.ArrowRight)?1:(keys.a||keys.ArrowLeft)?-1:0)));
+ const y=Math.floor(player.y+Math.sign(joystick.y||((keys.s||keys.ArrowDown)?1:(keys.w||keys.ArrowUp)?-1:0)));
+ if(Math.hypot(x-player.x,y-player.y)<.1){say("Move toward a spot to build.");return;}
+ if(objectAt(x,y)||blocked(x,y)){say("That spot is blocked.");return;}
+ if(selectedBuild==="wall"){
+  if(player.wood<4){say("Need 4 wood.");return;}
+  player.wood-=4;
+  objects.push({x,y,type:"wall",hp:20});
+  say("Wall built.");
+ }else{
+  if(player.wood<5||player.stone<2){say("Need 5 wood and 2 stone.");return;}
+  player.wood-=5;player.stone-=2;
+  objects.push({x,y,type:"campfire",hp:10});
+  say("Campfire built.");
+ }
+ updateHUD();
+}
+
+function craft(kind){
+ if(kind==="tool"){
+  if(player.wood<5||player.stone<3){say("Need 5 wood and 3 stone.");return;}
+  player.wood-=5;player.stone-=3;toolLevel=2;
+  say("Stone tool crafted. Stronger attacks!");
+ }else if(kind==="aid"){
+  if(player.food<3||player.metal<2){say("Need 3 food and 2 metal.");return;}
+  player.food-=3;player.metal-=2;player.aid++;
+  say("First aid kit crafted.");
+ }else if(kind==="fire"){
+  if(player.wood<5||player.stone<2){say("Need 5 wood and 2 stone.");return;}
+  player.wood-=5;player.stone-=2;
+  objects.push({x:Math.floor(player.x)+1,y:Math.floor(player.y),type:"campfire",hp:10});
+  say("Campfire placed beside you.");
+ }
+ updateHUD();
+}
+
+function spawnZombie(){
+ for(let tries=0;tries<30;tries++){
+  const angle=Math.random()*Math.PI*2;
+  const d=10+Math.random()*8;
+  const x=Math.floor(player.x+Math.cos(angle)*d);
+  const y=Math.floor(player.y+Math.sin(angle)*d);
+  if(x>1&&y>1&&x<WORLD-1&&y<WORLD-1&&!blocked(x,y)){
+   zombies.push({x:x+.5,y:y+.5,hp:4,speed:1.15});
+   return;
+  }
+ }
+}
+
+function updateZombies(dt){
+ for(const z of zombies){
+  const d=distance(player,z);
+  if(d<13){
+   const dx=(player.x-z.x)/(d||1);
+   const dy=(player.y-z.y)/(d||1);
+   const nx=z.x+dx*z.speed*dt;
+   const ny=z.y+dy*z.speed*dt;
+   if(!blocked(nx,z.y))z.x=nx;
+   if(!blocked(z.x,ny))z.y=ny;
+   if(d<.8){
+    player.hp-=dt*(dayTime>19*60||dayTime<5*60?12:7);
+   }
+  }
+ }
+}
+
+function updateHUD(){
+ $("healthText").textContent=Math.max(0,Math.ceil(player.hp));
+ $("hungerText").textContent=Math.max(0,Math.ceil(player.hunger));
+ $("healthFill").style.width=Math.max(0,player.hp)+"%";
+ $("hungerFill").style.width=Math.max(0,player.hunger)+"%";
+ $("inventory").innerHTML="🪵 Wood: "+player.wood+"<br>🪨 Stone: "+player.stone+"<br>🔩 Metal: "+player.metal+"<br>🍎 Food: "+player.food;
+ const hour=Math.floor(dayTime/60)%24;
+ const minute=Math.floor(dayTime%60);
+ $("clock").textContent="DAY "+(1+Math.floor(elapsed/240))+" · "+String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0");
+}
+
+function drawTile(x,y,sx,sy){
+ const t=map[y]&&map[y][x];
+ const colors={
+  grass:"#526d43",forest:"#344e35",road:"#77746a",
+  rubble:"#68675c",water:"#355f72",stone:"#777d72"
+ };
+ ctx.fillStyle=colors[t]||"#526d43";
+ ctx.fillRect(sx,sy,TILE,TILE);
+ if(t==="road"){
+  ctx.fillStyle="#a39a7d";
+  ctx.fillRect(sx+14,sy+5,3,8);
+ }
+ if(t==="grass"&&randomAt(x+2,y+5)>.8){
+  ctx.fillStyle="#708d50";
+  ctx.fillRect(sx+8,sy+9,3,3);
+ }
+ if(t==="rubble"){
+  ctx.fillStyle="#999486";
+  ctx.fillRect(sx+7,sy+8,7,5);
+  ctx.fillRect(sx+20,sy+21,5,4);
+ }
+ ctx.strokeStyle="#00000012";
+ ctx.strokeRect(sx,sy,TILE,TILE);
+}
+
+function drawObject(o,sx,sy){
+ if(o.type==="tree"){
+  ctx.fillStyle="#563d29";
+  ctx.fillRect(sx+13,sy+15,7,15);
+  ctx.fillStyle="#23452c";
+  ctx.fillRect(sx+3,sy+1,27,22);
+  ctx.fillStyle="#39623a";
+  ctx.fillRect(sx+8,sy+5,16,14);
+ }else if(o.type==="rock"){
+  ctx.fillStyle="#a1a49a";
+  ctx.beginPath();ctx.moveTo(sx+4,sy+27);ctx.lineTo(sx+8,sy+8);ctx.lineTo(sx+22,sy+2);ctx.lineTo(sx+30,sy+22);ctx.closePath();ctx.fill();
+ }else if(o.type==="metal"){
+  ctx.fillStyle="#a7afb0";ctx.fillRect(sx+7,sy+8,18,17);
+  ctx.fillStyle="#d2d6d4";ctx.fillRect(sx+11,sy+11,5,4);
+ }else if(o.type==="building"){
+  ctx.fillStyle="#484a43";ctx.fillRect(sx+1,sy+2,30,29);
+  ctx.fillStyle="#242d2b";ctx.fillRect(sx+6,sy+8,8,9);ctx.fillRect(sx+19,sy+8,8,9);
+  ctx.fillStyle="#77786c";ctx.fillRect(sx+12,sy+22,9,10);
+ }else if(o.type==="wall"){
+  ctx.fillStyle="#927c5c";ctx.fillRect(sx+1,sy+3,30,27);
+  ctx.strokeStyle="#5b4a35";ctx.strokeRect(sx+1,sy+3,30,27);
+ }else if(o.type==="campfire"){
+  ctx.fillStyle="#9b5733";ctx.fillRect(sx+8,sy+20,17,6);
+  ctx.fillStyle="#ffb43d";ctx.beginPath();ctx.moveTo(sx+16,sy+3);ctx.lineTo(sx+7,sy+23);ctx.lineTo(sx+25,sy+23);ctx.fill();
+ }
+}
+
+function draw(){
+ const w=innerWidth,h=innerHeight;
+ cameraX=player.x*TILE-w/2;
+ cameraY=player.y*TILE-h/2;
+ const startX=Math.max(0,Math.floor(cameraX/TILE)-1);
+ const startY=Math.max(0,Math.floor(cameraY/TILE)-1);
+ const endX=Math.min(WORLD,Math.ceil((cameraX+w)/TILE)+1);
+ const endY=Math.min(WORLD,Math.ceil((cameraY+h)/TILE)+1);
+ ctx.clearRect(0,0,w,h);
+ for(let y=startY;y<endY;y++){
+  for(let x=startX;x<endX;x++){
+   const sx=x*TILE-cameraX,sy=y*TILE-cameraY;
+   drawTile(x,y,sx,sy);
+  }
+ }
+ for(const o of objects){
+  if(o.x>=startX&&o.x<=endX&&o.y>=startY&&o.y<=endY){
+   drawObject(o,o.x*TILE-cameraX,o.y*TILE-cameraY);
+  }
+ }
+ for(const z of zombies){
+  const sx=z.x*TILE-cameraX,sy=z.y*TILE-cameraY;
+  ctx.fillStyle="#1b2921";
+  ctx.beginPath();ctx.arc(sx,sy,11,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#d34d42";
+  ctx.fillRect(sx-6,sy-4,4,3);ctx.fillRect(sx+2,sy-4,4,3);
+ }
+ const px=player.x*TILE-cameraX,py=player.y*TILE-cameraY;
+ ctx.fillStyle="#172a39";
+ ctx.fillRect(px-9,py-10,18,20);
+ ctx.fillStyle="#d9b18a";
+ ctx.beginPath();ctx.arc(px,py-12,7,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#dce8dc";
+ ctx.fillRect(px-4,py-14,3,2);ctx.fillRect(px+2,py-14,3,2);
+
+ const night=dayTime>19*60||dayTime<5*60;
+ if(night){
+  ctx.fillStyle="rgba(5,12,25,.48)";
+  ctx.fillRect(0,0,w,h);
+  ctx.globalCompositeOperation="destination-out";
+  const grad=ctx.createRadialGradient(px,py,35,px,py,180);
+  grad.addColorStop(0,"rgba(0,0,0,.95)");
+  grad.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  ctx.globalCompositeOperation="source-over";
+ }
+ drawMinimap();
+}
+
+function drawMinimap(){
+ mctx.fillStyle="#172219";mctx.fillRect(0,0,108,108);
+ const scale=2.2;
+ for(let y=-20;y<=20;y++){
+  for(let x=-20;x<=20;x++){
+   const tx=Math.floor(player.x)+x,ty=Math.floor(player.y)+y;
+   if(!map[ty]||!map[ty][tx])continue;
+   const t=map[ty][tx];
+   mctx.fillStyle=t==="water"?"#355f72":t==="road"?"#888477":t==="forest"?"#344e35":t==="stone"?"#888":"#526d43";
+   mctx.fillRect(54+x*scale,54+y*scale,scale,scale);
+  }
+ }
+ mctx.fillStyle="#f3e7a1";
+ mctx.beginPath();mctx.arc(54,54,3,0,Math.PI*2);mctx.fill();
+ for(const z of zombies){
+  if(distance(player,z)<20){
+   mctx.fillStyle="#e04e42";
+   mctx.fillRect(54+(z.x-player.x)*scale-2,54+(z.y-player.y)*scale-2,4,4);
+  }
+ }
 }
 
 function saveGame(){
-  try{
-    const data={
-      map,explored,player,enemies,kills,sword,gameTime,dayCount
-    };
-    localStorage.setItem("doomsday_save",JSON.stringify(data));
-    message("Game saved on this device.");
-  }catch(e){message("Could not save this game.");}
+ try{
+  const data={player,elapsed,dayTime,toolLevel,objects,zombies};
+  localStorage.setItem("doomsdaySave",JSON.stringify(data));
+  say("Game saved on this device.");
+ }catch(e){say("Save failed on this browser.");}
 }
 
 function loadGame(){
-  try{
-    const raw=localStorage.getItem("doomsday_save");
-    if(!raw)return false;
-    const d=JSON.parse(raw);
-    if(!d||!Array.isArray(d.map)||d.map.length!==SIZE)return false;
-    map=d.map;
-    explored=Array.isArray(d.explored)?d.explored:Array.from({length:SIZE},()=>Array(SIZE).fill(false));
-    Object.assign(player,d.player||{});
-    enemies=Array.isArray(d.enemies)?d.enemies:[];
-    kills=d.kills||0;sword=!!d.sword;
-    gameTime=d.gameTime||0;dayCount=d.dayCount||1;
-    reveal();updateHUD();
-    return true;
-  }catch(e){return false;}
+ try{
+  const raw=localStorage.getItem("doomsdaySave");
+  if(!raw)return false;
+  const data=JSON.parse(raw);
+  if(!data||!data.player)return false;
+  Object.assign(player,data.player);
+  elapsed=data.elapsed||0;
+  dayTime=data.dayTime||480;
+  toolLevel=data.toolLevel||1;
+  if(Array.isArray(data.objects)){objects.length=0;objects.push(...data.objects);}
+  if(Array.isArray(data.zombies)){zombies.length=0;zombies.push(...data.zombies);}
+  return true;
+ }catch(e){return false;}
 }
 
 function loop(now){
-  if(!running)return;
-  let dt=Math.min((now-lastTime)/1000,.05);
-  lastTime=now;
-  gameTime+=dt;
-  if(gameTime>=180){gameTime-=180;dayCount++;}
-  attackCooldown=Math.max(0,attackCooldown-dt);
-  damageCooldown=Math.max(0,damageCooldown-dt);
-  saveTimer+=dt;
-  if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$("message").style.display="none";}
+ if(!running)return;
+ if(!lastTime)lastTime=now;
+ const dt=Math.min((now-lastTime)/1000,.05);
+ lastTime=now;
+ elapsed+=dt;
+ dayTime=(dayTime+dt*2)%1440;
+ attackCooldown=Math.max(0,attackCooldown-dt);
+ spawnTimer+=dt;
+ saveTimer+=dt;
 
-  let dx=0,dy=0;
-  if(keys.ArrowLeft||keys.a)dx--;
-  if(keys.ArrowRight||keys.d)dx++;
-  if(keys.ArrowUp||keys.w)dy--;
-  if(keys.ArrowDown||keys.s)dy++;
-  dx+=touchMove.x;dy+=touchMove.y;
-  movePlayer(dx,dy,dt);
+ let dx=0,dy=0;
+ if(keys.w||keys.ArrowUp)dy--;
+ if(keys.s||keys.ArrowDown)dy++;
+ if(keys.a||keys.ArrowLeft)dx--;
+ if(keys.d||keys.ArrowRight)dx++;
+ dx+=joystick.x;
+ dy+=joystick.y;
+ movePlayer(dx,dy,dt);
 
-  player.hunger=Math.max(0,player.hunger-dt*.32);
-  if(player.hunger<=0)player.health-=dt*2;
-  if(player.hunger>0&&player.health<100)player.he
+ player.hunger=Math.max(0,player.hunger-dt*.22);
+ if(player.hunger<=0)player.hp-=dt*2;
+ if(player.hunger>0&&player.hp<100)player.hp=Math.min(100,player.hp+dt*.15);
+
+ updateZombies(dt);
+ if(spawnTimer>=(dayTime>19*60||dayTime<5*60?5:13)){
+  spawnTimer=0;
+  if(zombies.length<12)spawnZombie();
+ }
+ if(saveTimer>20){saveTimer=0;try{localStorage.setItem("doomsdayQuickSave",JSON.stringify({player,elapsed,dayTime,toolLevel,objects,zombies}));}catch(e){}}
+
+ if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$("message").style.opacity="0";}
+ updateHUD();
+ draw();
+ if(player.hp<=0){player.hp=0;gameOver();return;}
+ requestAnimationFrame(loop);
+}
+
+function bindHold(id,fn){
+ $(id).addEventListener("click",fn);
+}
+
+bindHold("startButton",()=>{
+ makeWorld();
+ if(!loadGame())say("Welcome to the wasteland.");
+ startGame();
+});
+bindHold("attackButton",attack);
+bindHold("mineButton",mine);
+bindHold("eatButton",eat);
+bindHold("buildButton",build);
+bindHold("saveButton",saveGame);
+bindHold("craftButton",()=>{$("craftPanel").style.display="block";});
+bindHold("closeCraft",()=>{$("craf
