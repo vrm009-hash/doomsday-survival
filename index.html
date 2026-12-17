@@ -178,6 +178,26 @@ function makeWorld(){
  for(let y=42;y<49;y++){
   for(let x=42;x<49;x++)setTile(x,y,'grass');
  }
+
+ // Natural metal deposits
+ for(let i=0;i<90;i++){
+  let x=rand(2,MAP-3);
+  let y=rand(2,MAP-3);
+
+  if(map[y][x]==='grass'||map[y][x]==='dirt'){
+   map[y][x]='metal';
+  }
+ }
+
+ // Wild food gathering spots
+ for(let i=0;i<100;i++){
+  let x=rand(2,MAP-3);
+  let y=rand(2,MAP-3);
+
+  if(map[y][x]==='grass'||map[y][x]==='dirt'){
+   map[y][x]='food';
+  }
+ }
 }
 
 function notice(t){
@@ -272,6 +292,20 @@ function drawTile(x,y,t){
   ctx.fillRect(p.x-15,p.y-13,30,26);
   ctx.strokeStyle='#675f53';
   ctx.strokeRect(p.x-15,p.y-13,30,26);
+
+ }else if(t==='metal'){
+  ctx.fillStyle='#c5cbd0';
+  ctx.fillRect(p.x-9,p.y-8,18,16);
+  ctx.fillStyle='#626b73';
+  ctx.fillRect(p.x-5,p.y-4,10,8);
+
+ }else if(t==='food'){
+  ctx.fillStyle='#d94a36';
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,8,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle='#62a64a';
+  ctx.fillRect(p.x,p.y-12,3,6);
  }
 }
 
@@ -482,7 +516,6 @@ function attack(){
  if(target.hp<=0){
   enemies=enemies.filter(e=>e!==target);
   kills++;
-
   resources.food++;
 
   const loot=Math.random();
