@@ -9,56 +9,79 @@
 *{box-sizing:border-box}
 body{margin:0;background:#111;color:white;font-family:Arial;overflow:hidden;touch-action:none}
 canvas{display:block;width:100vw;height:100vh;image-rendering:pixelated}
-#top{position:fixed;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.panel{background:#101a16dd;border:1px solid #668574;border-radius:8px;padding:9px 11px;font-size:12px}
-.bar{height:9px;width:100px;background:#444;border-radius:8px;overflow:hidden;margin-top:4px}
-.fill{height:100%;width:100%}
+#top{position:fixed;top:7px;left:7px;right:7px;display:flex;justify-content:space-between;gap:6px;pointer-events:none;z-index:3}
+.panel{background:#101a16eF;border:1px solid #668574;border-radius:8px;padding:8px;font-size:11px}
+.bar{height:8px;width:90px;background:#444;border-radius:8px;overflow:hidden;margin-top:3px}
+.fill{height:100%;width:100%;transition:width .2s}
 #health{background:#e34b4b}#food{background:#e8b94c}
-#inventory{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:5px;max-width:95vw;overflow-x:auto}
-.slot{min-width:58px;height:54px;background:#101a16dd;border:2px solid #6b806f;border-radius:7px;text-align:center;padding:5px;font-size:10px}
+#inventory{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:4px;max-width:96vw;overflow-x:auto;z-index:3}
+.slot{min-width:53px;height:51px;background:#101a16ed;border:2px solid #6b806f;border-radius:7px;text-align:center;padding:4px;font-size:9px}
 .slot.active{border-color:#a7ff9a;background:#294632}
-.slot b{display:block;font-size:18px;margin-bottom:2px}
-#actions{position:fixed;right:10px;bottom:82px;display:flex;flex-direction:column;gap:6px}
-button{background:#244d38;color:white;border:1px solid #8ac29b;border-radius:9px;padding:10px;font-weight:bold;font-size:11px;touch-action:manipulation}
-#attack{background:#8c2929;border-color:#ffaaaa;font-size:14px;padding:14px}
-#movePad{position:fixed;left:12px;bottom:82px;width:120px;height:120px;border-radius:50%;background:#182a22bb;border:2px solid #9ab9a1;display:none}
-#nub{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;background:#a6d9b4bb}
-#notice{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#14231de8;padding:10px 15px;border-radius:8px;font-size:13px;display:none;text-align:center;z-index:4}
-#help{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);font-size:10px;color:#ddd;text-shadow:0 1px 3px #000;white-space:nowrap}
-.modal{position:fixed;display:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,90vw);max-height:80vh;overflow:auto;background:#13241c;border:2px solid #83b899;border-radius:12px;padding:16px;z-index:6}
+.slot b{display:block;font-size:17px;margin-bottom:2px}
+#actions{position:fixed;right:9px;bottom:76px;display:flex;flex-direction:column;gap:5px;z-index:3}
+button{background:#244d38;color:white;border:1px solid #8ac29b;border-radius:9px;padding:9px;font-weight:bold;font-size:11px;touch-action:manipulation}
+button:active{filter:brightness(1.5)}
+#attack{background:#8c2929;border-color:#ffaaaa;font-size:14px;padding:13px}
+#movePad{position:fixed;left:12px;bottom:76px;width:116px;height:116px;border-radius:50%;background:#182a22bb;border:2px solid #9ab9a1;display:none;z-index:3;touch-action:none}
+#nub{position:absolute;left:32px;top:32px;width:48px;height:48px;border-radius:50%;background:#a6d9b4bb;pointer-events:none}
+#notice{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#14231de8;padding:9px 13px;border-radius:8px;font-size:12px;display:none;text-align:center;z-index:7;max-width:85vw}
+#warning{position:fixed;top:112px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:bold;color:#ff6969;text-shadow:0 2px 5px #000;display:none;z-index:4;text-align:center;white-space:nowrap}
+#help{position:fixed;bottom:66px;left:50%;transform:translateX(-50%);font-size:9px;color:#ddd;text-shadow:0 1px 3px #000;white-space:nowrap;z-index:2}
+.modal{position:fixed;display:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,90vw);max-height:80vh;overflow:auto;background:#13241c;border:2px solid #83b899;border-radius:12px;padding:16px;z-index:8}
 .modal button{width:100%;margin:5px 0}
-#minimapBox{position:fixed;right:9px;top:126px;width:146px;background:#101a16e8;border:1px solid #86a98e;border-radius:8px;padding:5px;z-index:2}
-#minimap{width:134px;height:134px;display:block;image-rendering:pixelated}
-#mapLabel{text-align:center;font-size:10px;color:#c5dfca;padding-top:3px}
-#overlay{position:fixed;inset:0;background:#07110def;display:flex;align-items:center;justify-content:center;z-index:10;text-align:center;padding:24px}
+#minimapBox{position:fixed;right:8px;top:125px;width:126px;background:#101a16e8;border:1px solid #86a98e;border-radius:8px;padding:4px;z-index:2}
+#minimap{width:116px;height:116px;display:block;image-rendering:pixelated}
+#mapLabel{text-align:center;font-size:9px;color:#c5dfca;padding-top:3px}
+#overlay{position:fixed;inset:0;background:#07110df2;display:flex;align-items:center;justify-content:center;z-index:10;text-align:center;padding:22px}
 #overlay h1{font-size:clamp(40px,10vw,70px);color:#8cffaa;letter-spacing:5px;margin:0}
-#overlay button{font-size:18px;padding:16px 28px;margin-top:20px}
+#overlay button{font-size:18px;padding:16px 28px;margin-top:18px}
 #overlay p{line-height:1.6;color:#d1ddd4}
+#damageFlash{position:fixed;inset:0;background:rgba(255,0,0,.32);opacity:0;pointer-events:none;z-index:5;transition:opacity .12s}
+#saveStatus{position:fixed;left:8px;top:118px;font-size:9px;color:#b9d8c2;text-shadow:0 1px 3px #000;z-index:2}
 @media(pointer:fine){#movePad{display:none!important}}
+@media(max-width:600px){
+ #minimapBox{top:124px;width:100px}
+ #minimap{width:90px;height:90px}
+ #mapLabel{font-size:8px}
+ .bar{width:75px}
+ .panel{font-size:10px;padding:7px}
+ #actions{right:6px;bottom:72px}
+ #actions button{padding:8px 7px;font-size:10px}
+ #attack{font-size:13px!important;padding:11px!important}
+ #movePad{width:106px;height:106px;bottom:72px}
+ #nub{left:28px;top:28px}
+ #help{display:none}
+ .slot{min-width:48px}
+}
 </style>
 </head>
 <body>
 <canvas id="world"></canvas>
 
 <div id="top">
- <div class="panel"><b>DOOMSDAY</b><br>
- <span id="day">DAY 1</span> · <span id="clock">DAYTIME</span><br>
- HEALTH <div class="bar"><div id="health" class="fill"></div></div>
- HUNGER <div class="bar"><div id="food" class="fill"></div></div></div>
+ <div class="panel">
+  <b>DOOMSDAY</b><br>
+  <span id="day">DAY 1</span> · <span id="clock">DAYTIME</span><br>
+  HEALTH <div class="bar"><div id="health" class="fill"></div></div>
+  HUNGER <div class="bar"><div id="food" class="fill"></div></div>
+ </div>
  <div class="panel" style="text-align:right">
- <span id="wood">🪵 0</span><br>
- <span id="stone">🪨 0</span><br>
- <span id="metal">🔩 0</span><br>
- <span id="kills">☠ 0</span>
+  <span id="wood">🪵 0</span><br>
+  <span id="stone">🪨 0</span><br>
+  <span id="metal">🔩 0</span><br>
+  <span id="kills">☠ 0</span>
  </div>
 </div>
 
 <div id="minimapBox">
  <canvas id="minimap" width="134" height="134"></canvas>
- <div id="mapLabel">WORLD MAP · EXPLORED AREA</div>
+ <div id="mapLabel">EXPLORED WORLD</div>
 </div>
 
+<div id="warning"></div>
+<div id="saveStatus">SAVE: READY</div>
 <div id="notice"></div>
+<div id="damageFlash"></div>
 <div id="movePad"><div id="nub"></div></div>
 <div id="help">MOVE · TAP RESOURCES TO MINE · ATTACK ZOMBIES</div>
 
@@ -86,8 +109,7 @@ button{background:#244d38;color:white;border:1px solid #8ac29b;border-radius:9px
 
 <div id="chest" class="modal">
  <h3>📦 STORAGE CHEST</h3>
- <p>Chest contents:</p>
- <div id="chestContents"></div>
+ <p id="chestContents"></p>
  <button id="deposit">STORE ALL RESOURCES</button>
  <button id="withdraw">TAKE ALL RESOURCES</button>
  <button id="closeChest">CLOSE</button>
@@ -96,8 +118,8 @@ button{background:#244d38;color:white;border:1px solid #8ac29b;border-radius:9px
 <div id="overlay">
  <div>
   <h1>DOOMSDAY</h1>
-  <h3>THE WORLD HAS FALLEN</h3>
-  <p>Explore the abandoned world.<br>Collect resources. Build your shelter.<br>Survive the infected.</p>
+  <h3 id="overlayTitle">THE WORLD HAS FALLEN</h3>
+  <p id="overlayText">Explore the abandoned world.<br>Collect resources. Build your shelter.<br>Survive the infected.</p>
   <button id="start">START SURVIVING</button>
   <p style="font-size:11px">A new world. A new fight for survival.</p>
  </div>
@@ -131,7 +153,6 @@ const colors={
  ruin:'#615b50',window:'#657d80',rubble:'#786d5c',
  door:'#74583e',chest:'#895b30',campfire:'#b85c25'
 };
-
 const miniColors={
  grass:'#547e43',dirt:'#876447',water:'#327fa8',
  tree:'#214a2c',rock:'#a1a5a0',wall:'#c0b49a',
@@ -140,8 +161,7 @@ const miniColors={
  door:'#b0804f',chest:'#e6bd60',campfire:'#ff7a24'
 };
 
-let map=[];
-let explored=[];
+let map=[],explored=[];
 let player={x:45,y:45,hp:100,hunger:100,sword:false};
 let resources={wood:0,stone:0,metal:0,food:3,walls:0,doors:0,chests:0,campfires:0};
 let storage={wood:0,stone:0,metal:0,food:0};
@@ -150,6 +170,8 @@ let selected='wood',mode='mine';
 let keys={},joy={x:0,y:0};
 let lastTime=0,started=false,gameOver=false;
 let noticeTimer=0,spawnTimer=0,saveTimer=0;
+let damageCooldown=0,warningBlink=0;
+let saveDirty=false;
 
 const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -162,9 +184,7 @@ function blocked(t){
 }
 
 function makeWorld(){
- map=[];
- explored=[];
-
+ map=[];explored=[];
  for(let y=0;y<MAP;y++){
   let row=[],seen=[];
   for(let x=0;x<MAP;x++){
@@ -174,13 +194,10 @@ function makeWorld(){
    else if(r<.19)t='dirt';
    if((x%19===0||y%21===0)&&Math.random()<.8)t='road';
    if(Math.random()<.018)t='water';
-   row.push(t);
-   seen.push(false);
+   row.push(t);seen.push(false);
   }
-  map.push(row);
-  explored.push(seen);
+  map.push(row);explored.push(seen);
  }
-
  for(let y=25;y<65;y+=9){
   for(let x=25;x<65;x+=10){
    for(let yy=y;yy<y+5;yy++){
@@ -190,27 +207,21 @@ function makeWorld(){
    }
   }
  }
-
- for(let y=42;y<49;y++){
-  for(let x=42;x<49;x++)setTile(x,y,'grass');
- }
+ for(let y=42;y<49;y++)for(let x=42;x<49;x++)setTile(x,y,'grass');
 
  for(let i=0;i<90;i++){
   let x=rand(2,MAP-3),y=rand(2,MAP-3);
   if(map[y][x]==='grass'||map[y][x]==='dirt')map[y][x]='metal';
  }
-
  for(let i=0;i<100;i++){
   let x=rand(2,MAP-3),y=rand(2,MAP-3);
   if(map[y][x]==='grass'||map[y][x]==='dirt')map[y][x]='food';
  }
 
- // Abandoned buildings
  for(let n=0;n<18;n++){
   let bx=rand(5,MAP-12),by=rand(5,MAP-12);
   if(Math.hypot(bx-45,by-45)<11)continue;
   let bw=rand(5,8),bh=rand(5,8);
-
   for(let y=by;y<by+bh;y++){
    for(let x=bx;x<bx+bw;x++){
     if(!map[y]||map[y][x]===undefined)continue;
@@ -220,9 +231,7 @@ function makeWorld(){
      else if(Math.random()<.18)map[y][x]='window';
      else if(Math.random()<.2)map[y][x]='rubble';
      else map[y][x]='ruin';
-    }else{
-     map[y][x]=Math.random()<.12?'rubble':'dirt';
-    }
+    }else map[y][x]=Math.random()<.12?'rubble':'dirt';
    }
   }
   setTile(bx+Math.floor(bw/2),by+bh,'road');
@@ -232,10 +241,9 @@ function makeWorld(){
 
 function revealArea(){
  const px=Math.floor(player.x),py=Math.floor(player.y);
- const radius=9;
- for(let y=py-radius;y<=py+radius;y++){
-  for(let x=px-radius;x<=px+radius;x++){
-   if(x>=0&&y>=0&&x<MAP&&y<MAP&&Math.hypot(x-px,y-py)<=radius){
+ for(let y=py-9;y<=py+9;y++){
+  for(let x=px-9;x<=px+9;x++){
+   if(x>=0&&y>=0&&x<MAP&&y<MAP&&Math.hypot(x-px,y-py)<=9){
     if(explored[y])explored[y][x]=true;
    }
   }
@@ -244,9 +252,7 @@ function revealArea(){
 
 function drawMinimap(){
  const size=134,cell=size/MAP;
- mctx.fillStyle='#101810';
- mctx.fillRect(0,0,size,size);
-
+ mctx.fillStyle='#101810';mctx.fillRect(0,0,size,size);
  for(let y=0;y<MAP;y++){
   for(let x=0;x<MAP;x++){
    if(!explored[y]?.[x])continue;
@@ -254,8 +260,6 @@ function drawMinimap(){
    mctx.fillRect(x*cell,y*cell,cell+.3,cell+.3);
   }
  }
-
- // Nearby zombies appear as red dots, but only in explored territory.
  enemies.forEach(e=>{
   const x=Math.floor(e.x),y=Math.floor(e.y);
   if(explored[y]?.[x]){
@@ -265,19 +269,11 @@ function drawMinimap(){
    mctx.fill();
   }
  });
-
- // Player position
- mctx.fillStyle='#ffffff';
+ mctx.fillStyle='#fff';
  mctx.beginPath();
  mctx.arc((player.x+.5)*cell,(player.y+.5)*cell,3.2,0,Math.PI*2);
  mctx.fill();
- mctx.strokeStyle='#15291c';
- mctx.lineWidth=1;
- mctx.stroke();
-
- // Direction marker
- mctx.fillStyle='#9affad';
- mctx.fillRect((player.x+.5)*cell-1,player.y*cell-3,2,4);
+ mctx.strokeStyle='#15291c';mctx.lineWidth=1;mctx.stroke();
 }
 
 function notice(t){
@@ -286,13 +282,22 @@ function notice(t){
  noticeTimer=2.2;
 }
 
+function markDirty(){saveDirty=true}
+
 function save(){
  try{
-  localStorage.setItem('doomsday_save',JSON.stringify({
-   map,explored,player,resources,storage,enemies,kills,day,time
-  }));
+  const data={
+   version:2,map,explored,player,resources,storage,
+   enemies,kills,day,time
+  };
+  localStorage.setItem('doomsday_save',JSON.stringify(data));
+  saveDirty=false;
+  $('saveStatus').textContent='SAVE: SAVED';
+  return true;
  }catch(e){
-  notice('Unable to save');
+  $('saveStatus').textContent='SAVE: FAILED';
+  notice('SAVE FAILED — BROWSER STORAGE MAY BE FULL');
+  return false;
  }
 }
 
@@ -301,30 +306,26 @@ function load(){
   const raw=localStorage.getItem('doomsday_save');
   if(!raw)return false;
   const d=JSON.parse(raw);
-  if(!d.map||!d.player)return false;
+  if(!d.map||!Array.isArray(d.map)||d.map.length!==MAP||!d.player)return false;
+  if(!Number.isFinite(d.player.x)||!Number.isFinite(d.player.y))return false;
 
   map=d.map;
-  player=d.player;
+  player={...player,...d.player};
   resources={...resources,...(d.resources||{})};
   storage={...storage,...(d.storage||{})};
-  enemies=d.enemies||[];
-  kills=d.kills||0;
-  day=d.day||1;
-  time=d.time||0;
+  enemies=Array.isArray(d.enemies)?d.enemies:[];
+  kills=Number(d.kills)||0;
+  day=Math.max(1,Number(d.day)||1);
+  time=Number(d.time)||0;
 
-  // Older saves get an empty exploration map.
-  explored=d.explored||Array.from(
-   {length:MAP},()=>Array(MAP).fill(false)
-  );
+  explored=Array.isArray(d.explored)?d.explored:
+   Array.from({length:MAP},()=>Array(MAP).fill(false));
 
   for(let y=0;y<MAP;y++){
-   if(!explored[y])explored[y]=Array(MAP).fill(false);
+   if(!Array.isArray(explored[y]))explored[y]=Array(MAP).fill(false);
   }
-
-  enemies.forEach(e=>{
-   if(e.attackCooldown===undefined)e.attackCooldown=0;
-  });
-
+  enemies=enemies.filter(e=>Number.isFinite(e.x)&&Number.isFinite(e.y));
+  enemies.forEach(e=>{if(e.attackCooldown===undefined)e.attackCooldown=0});
   revealArea();
   return true;
  }catch(e){
@@ -333,20 +334,15 @@ function load(){
 }
 
 function screenPos(x,y){
- return {
-  x:W/2+(x-player.x)*TILE,
-  y:H/2+(y-player.y)*TILE
- };
+ return{x:W/2+(x-player.x)*TILE,y:H/2+(y-player.y)*TILE};
 }
 
 function drawTile(x,y,t){
  const p=screenPos(x,y),s=TILE;
  if(p.x<-s||p.y<-s||p.x>W+s||p.y>H+s)return;
-
  ctx.fillStyle=colors[t]||colors.grass;
  ctx.fillRect(p.x-s/2,p.y-s/2,s,s);
- ctx.strokeStyle='#00000018';
- ctx.strokeRect(p.x-s/2,p.y-s/2,s,s);
+ ctx.strokeStyle='#00000018';ctx.strokeRect(p.x-s/2,p.y-s/2,s,s);
 
  if(t==='tree'){
   ctx.fillStyle='#68462d';ctx.fillRect(p.x-4,p.y-2,8,17);
@@ -359,15 +355,14 @@ function drawTile(x,y,t){
   ctx.lineTo(p.x+10,p.y+8);ctx.fill();
  }else if(t==='water'){
   ctx.fillStyle='#75b9d1';ctx.fillRect(p.x-12,p.y-5,20,2);
- }else if(t==='wall'||t==='ruin'){
+ }else if(['wall','ruin'].includes(t)){
   ctx.fillStyle=t==='ruin'?'#aaa18c':'#c6b9a2';
   ctx.fillRect(p.x-15,p.y-13,30,26);
   ctx.fillStyle='#6a6255';ctx.fillRect(p.x-12,p.y-10,24,3);
   ctx.strokeStyle='#514a40';ctx.strokeRect(p.x-15,p.y-13,30,26);
  }else if(t==='window'){
   ctx.fillStyle='#283c43';ctx.fillRect(p.x-11,p.y-10,22,20);
-  ctx.strokeStyle='#b3a58b';ctx.lineWidth=3;
-  ctx.strokeRect(p.x-11,p.y-10,22,20);
+  ctx.strokeStyle='#b3a58b';ctx.lineWidth=3;ctx.strokeRect(p.x-11,p.y-10,22,20);
   ctx.beginPath();ctx.moveTo(p.x,p.y-10);ctx.lineTo(p.x,p.y+10);
   ctx.moveTo(p.x-11,p.y);ctx.lineTo(p.x+11,p.y);ctx.stroke();ctx.lineWidth=1;
  }else if(t==='door'){
@@ -400,37 +395,25 @@ function drawCharacter(x,y,color,zombie=false){
  ctx.fillStyle=color;ctx.fillRect(p.x-7,p.y-9,14,18);
  ctx.fillStyle=zombie?'#b4c68a':'#d9b18c';
  ctx.beginPath();ctx.arc(p.x,p.y-13,7,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=zombie?'#bd2929':'#252c2b';
- ctx.fillRect(p.x-6,p.y-19,12,4);
+ ctx.fillStyle=zombie?'#bd2929':'#252c2b';ctx.fillRect(p.x-6,p.y-19,12,4);
  if(zombie){
-  ctx.fillStyle='#f44';
-  ctx.fillRect(p.x-4,p.y-14,2,2);
-  ctx.fillRect(p.x+2,p.y-14,2,2);
+  ctx.fillStyle='#f44';ctx.fillRect(p.x-4,p.y-14,2,2);ctx.fillRect(p.x+2,p.y-14,2,2);
  }
 }
 
 function draw(){
- ctx.fillStyle='#18231c';
- ctx.fillRect(0,0,W,H);
-
+ ctx.fillStyle='#18231c';ctx.fillRect(0,0,W,H);
  const left=Math.floor(player.x-W/TILE/2)-2;
  const right=Math.ceil(player.x+W/TILE/2)+2;
  const top=Math.floor(player.y-H/TILE/2)-2;
  const bottom=Math.ceil(player.y+H/TILE/2)+2;
 
- for(let y=top;y<=bottom;y++){
-  for(let x=left;x<=right;x++){
-   drawTile(x,y,tile(x,y));
-  }
- }
-
+ for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++)drawTile(x,y,tile(x,y));
  enemies.forEach(e=>drawCharacter(e.x,e.y,'#567b45',true));
  drawCharacter(player.x,player.y,'#3d9f73');
 
  if(isNight()){
-  ctx.fillStyle='rgba(5,12,30,0.68)';
-  ctx.fillRect(0,0,W,H);
-
+  ctx.fillStyle='rgba(5,12,30,0.68)';ctx.fillRect(0,0,W,H);
   for(let y=top;y<=bottom;y++){
    for(let x=left;x<=right;x++){
     if(tile(x,y)!=='campfire')continue;
@@ -438,157 +421,87 @@ function draw(){
     const g=ctx.createRadialGradient(p.x,p.y,5,p.x,p.y,145);
     g.addColorStop(0,'rgba(255,170,65,0.42)');
     g.addColorStop(1,'rgba(255,170,65,0)');
-    ctx.fillStyle=g;
-    ctx.fillRect(p.x-145,p.y-145,290,290);
+    ctx.fillStyle=g;ctx.fillRect(p.x-145,p.y-145,290,290);
    }
   }
-
   const light=ctx.createRadialGradient(W/2,H/2,10,W/2,H/2,100);
   light.addColorStop(0,'rgba(255,220,140,0.17)');
   light.addColorStop(1,'rgba(255,220,140,0)');
-  ctx.fillStyle=light;
-  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
  }
  drawMinimap();
+}
+
+function updateWarning(){
+ let message='';
+ if(player.hp<=25)message='⚠ CRITICAL HEALTH — FIND SAFETY!';
+ else if(player.hp<=45)message='⚠ LOW HEALTH!';
+ else if(player.hunger<=15)message='⚠ STARVING — EAT FOOD!';
+ else if(player.hunger<=35)message='⚠ HUNGER IS LOW';
+ else if(isNight())message='☠ NIGHTTIME — ZOMBIES ARE STRONGER';
+
+ $('warning').textContent=message;
+ $('warning').style.display=message?'block':'none';
+ $('warning').style.color=player.hp<=25||player.hunger<=15?'#ff5555':'#ffd36a';
 }
 
 function updateUI(){
  $('health').style.width=Math.max(0,player.hp)+'%';
  $('food').style.width=Math.max(0,player.hunger)+'%';
+ $('health').style.background=player.hp<=25?'#ff2525':'#e34b4b';
+ $('food').style.background=player.hunger<=20?'#ff4b32':'#e8b94c';
  $('wood').textContent='🪵 '+resources.wood;
  $('stone').textContent='🪨 '+resources.stone;
  $('metal').textContent='🔩 '+resources.metal;
  $('kills').textContent='☠ '+kills;
  $('day').textContent='DAY '+day;
  $('clock').textContent=isNight()?'NIGHT':'DAYTIME';
+ updateWarning();
 
  const names=['wood','stone','metal','food','wall','door','chest','campfire'];
  const icons={wood:'🪵',stone:'🪨',metal:'🔩',food:'🍎',wall:'🧱',door:'🚪',chest:'📦',campfire:'🔥'};
-
  $('inventory').innerHTML=names.map(n=>`
   <div class="slot ${selected===n?'active':''}" data-item="${n}">
    <b>${icons[n]}</b>${n.toUpperCase()}<br>
    ${n==='wall'?resources.walls:n==='door'?resources.doors:n==='chest'?resources.chests:n==='campfire'?resources.campfires:resources[n]||0}
   </div>`).join('');
-
  document.querySelectorAll('.slot').forEach(s=>{
   s.onclick=()=>{
-   selected=s.dataset.item;
-   mode='build';
-   updateUI();
+   selected=s.dataset.item;mode='build';updateUI();
    notice('SELECTED: '+selected.toUpperCase());
   };
  });
 }
 
 function mineAt(x,y){
- const t=tile(x,y);
  if(Math.hypot(x-player.x,y-player.y)>3.2){notice('MOVE CLOSER');return}
+ const t=tile(x,y);
  if(t==='tree'){resources.wood+=3;setTile(x,y,'dirt');notice('+3 WOOD')}
  else if(t==='rock'){resources.stone+=2;setTile(x,y,'dirt');notice('+2 STONE')}
  else if(t==='metal'){resources.metal+=2;setTile(x,y,'dirt');notice('+2 METAL')}
  else if(t==='food'){resources.food+=2;setTile(x,y,'grass');notice('+2 FOOD')}
  else{notice('NOTHING TO COLLECT');return}
- updateUI();save();
+ updateUI();markDirty();save();
 }
 
 function buildAt(x,y){
  if(Math.hypot(x-player.x,y-player.y)>3){notice('TOO FAR AWAY');return}
-
- const costs={
-  wall:['walls','wall'],door:['doors','door'],
-  chest:['chests','chest'],campfire:['campfires','campfire']
- };
-
+ const costs={wall:['walls','wall'],door:['doors','door'],chest:['chests','chest'],campfire:['campfires','campfire']};
  if(!costs[selected]){notice('SELECT A BUILDING ITEM');return}
  if(resources[costs[selected][0]]<1){notice('CRAFT IT FIRST');return}
  if(!['grass','dirt','road'].includes(tile(x,y))){notice('CANNOT BUILD THERE');return}
  if(Math.floor(player.x)===x&&Math.floor(player.y)===y){notice('BUILD BESIDE YOU');return}
-
  setTile(x,y,costs[selected][1]);
  resources[costs[selected][0]]--;
  notice(selected.toUpperCase()+' PLACED');
- updateUI();save();
+ updateUI();markDirty();save();
 }
 
 function craft(type){
- if(type==='wall'&&resources.wood>=3){
-  resources.wood-=3;resources.walls++;notice('WALL CRAFTED');
- }else if(type==='sword'&&resources.wood>=4&&resources.stone>=2){
-  resources.wood-=4;resources.stone-=2;player.sword=true;notice('SWORD CRAFTED');
- }else if(type==='food'&&resources.wood>=2){
-  resources.wood-=2;resources.food+=2;notice('FOOD GATHERED');
- }else if(type==='door'&&resources.wood>=3){
-  resources.wood-=3;resources.doors++;notice('DOOR CRAFTED');
- }else if(type==='chest'&&resources.wood>=5&&resources.metal>=2){
-  resources.wood-=5;resources.metal-=2;resources.chests++;notice('CHEST CRAFTED');
- }else if(type==='campfire'&&resources.wood>=3&&resources.stone>=2){
-  resources.wood-=3;resources.stone-=2;resources.campfires++;notice('CAMPFIRE CRAFTED');
- }else{
-  notice('NOT ENOUGH RESOURCES');
- }
- updateUI();save();
-}
-
-function attack(){
- if(!started||gameOver)return;
- let target=null,best=2.4;
- enemies.forEach(e=>{
-  const d=dist(player,e);
-  if(d<best){best=d;target=e}
- });
- if(!target){notice('NO ENEMY IN RANGE');return}
-
- target.hp-=player.sword?65:25;
- if(target.hp<=0){
-  enemies=enemies.filter(e=>e!==target);
-  kills++;resources.food++;
-  const r=Math.random();
-  if(r<.25){resources.metal++;notice('ZOMBIE ELIMINATED · +1 METAL')}
-  else if(r<.5){resources.stone++;notice('ZOMBIE ELIMINATED · +1 STONE')}
-  else if(r<.75){resources.wood++;notice('ZOMBIE ELIMINATED · +1 WOOD')}
-  else notice('ZOMBIE ELIMINATED · +1 FOOD');
-  save();
- }else notice('HIT!');
- updateUI();
-}
-
-function eat(){
- if(resources.food<=0){notice('NO FOOD LEFT');return}
- if(player.hunger>=95&&player.hp>=95){notice('YOU ARE ALREADY FULL');return}
- resources.food--;
- player.hunger=Math.min(100,player.hunger+30);
- player.hp=Math.min(100,player.hp+8);
- updateUI();save();notice('YOU ATE FOOD');
-}
-
-function openStorage(x,y){
- if(Math.hypot(x-player.x,y-player.y)>3){notice('MOVE CLOSER TO CHEST');return}
- $('chestContents').textContent=
-  `Wood: ${storage.wood} | Stone: ${storage.stone} | Metal: ${storage.metal} | Food: ${storage.food}`;
- $('chest').style.display='block';
-}
-
-function depositResources(){
- for(const n of ['wood','stone','metal','food']){
-  storage[n]+=resources[n];
-  resources[n]=0;
- }
- updateUI();save();
- $('chestContents').textContent=
-  `Wood: ${storage.wood} | Stone: ${storage.stone} | Metal: ${storage.metal} | Food: ${storage.food}`;
- notice('RESOURCES STORED');
-}
-
-function withdrawResources(){
- for(const n of ['wood','stone','metal','food']){
-  resources[n]+=storage[n];
-  storage[n]=0;
- }
- updateUI();save();
- $('chestContents').textContent=
-  `Wood: ${storage.wood} | Stone: ${storage.stone} | Metal: ${storage.metal} | Food: ${storage.food}`;
- notice('RESOURCES WITHDRAWN');
-}
-
-function
+ if(type==='wall'&&resources.wood>=3){resources.wood-=3;resources.walls++;notice('WALL CRAFTED')}
+ else if(type==='sword'&&resources.wood>=4&&resources.stone>=2){resources.wood-=4;resources.stone-=2;player.sword=true;notice('SWORD CRAFTED')}
+ else if(type==='food'&&resources.wood>=2){resources.wood-=2;resources.food+=2;notice('FOOD GATHERED')}
+ else if(type==='door'&&resources.wood>=3){resources.wood-=3;resources.doors++;notice('DOOR CRAFTED')}
+ else if(type==='chest'&&resources.wood>=5&&resources.metal>=2){resources.wood-=5;resources.metal-=2;resources.chests++;notice('CHEST CRAFTED')}
+ else if(type==='campfire'&&resources.wood>=3&&resources.stone>=2){resources.wood-=3;resources.stone-=2;resources.campfires++;notice('CAMPFIRE CRAFTED')}
+ else{not
